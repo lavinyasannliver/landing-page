@@ -1,23 +1,15 @@
 /* =========================================================
-   RAQUEL FESTAS — INTERATIVIDADE & CONFIGURAÇÃO WHATSAPP
+   RAQUEL FESTAS — INTERATIVIDADE & WHATSAPP OFICIAL
    ========================================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. CONFIGURAÇÃO CENTRAL DO WHATSAPP
-  // Insira o número oficial com DDI (55) + DDD + número (apenas dígitos).
-  // Exemplo: '5532999999999'
-  const WHATSAPP_NUMBER = '+55 21 97478-4329';
+  // 1. NÚMERO OFICIAL DO WHATSAPP (Paciência/RJ)
+  const WHATSAPP_NUMBER = '5521974784329';
 
   const waLinks = document.querySelectorAll('[data-wa-msg]');
   waLinks.forEach((link) => {
     const message = encodeURIComponent(link.getAttribute('data-wa-msg') || 'Olá, Raquel Festas!');
-    if (WHATSAPP_NUMBER) {
-      link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
-    } else {
-      // Fallback seguro enquanto o número oficial não é inserido: direciona para o Instagram oficial
-      link.href = 'https://www.instagram.com/raquel_festaas/';
-      link.title = 'Configure o número oficial do WhatsApp em script.js';
-    }
+    link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
   });
 
   // 2. MENU MOBILE
